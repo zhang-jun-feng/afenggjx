@@ -26,7 +26,11 @@ jobs:
 
       - name: Download packaged site
         run: |
-          curl -L --fail --retry 3 -o site.zip "https://aka.doubaocdn.com/s/CY6mBvNnSC"
+          set -euxo pipefail
+          wget --tries=5 --waitretry=3 --timeout=60 --no-verbose -O site.zip "https://aka.doubaocdn.com/s/46VYMwg0lS"
+          ls -lh site.zip
+          file site.zip
+          unzip -tq site.zip
           mkdir -p public
           unzip -q site.zip -d public
           test -f public/index.html
